@@ -88,11 +88,13 @@ map.getPane("pathPane").style.zIndex = 450;  // above overlayPane (400), below p
 
 L.control.zoom({ position: "topright" }).addTo(map);
 L.control.attribution({ position: "bottomright", prefix: false })
-    .addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &bull; <a href="https://carto.com">CARTO</a>')
+    .addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>')
     .addTo(map);
 
+// CARTO raster tiles need a key since Sept 2026 (carto.com/basemaps/apikey)
+const CARTO_KEY = "cb1_5sz5_1_05acee7af0e93511b330b7fb";
 L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`,
     { maxZoom: 19, subdomains: "abcd" }
 ).addTo(map);
 
